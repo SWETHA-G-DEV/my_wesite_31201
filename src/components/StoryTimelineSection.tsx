@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check, Edit3, Plus, Star, Trash2 } from "lucide-react";
 
-const STORAGE_KEY = "akilesh_birthday_timeline_v1";
+const STORAGE_KEY = "akilesh_birthday_timeline_v2";
 
 export interface TimelineEntry {
   id: string;
@@ -13,21 +13,21 @@ export interface TimelineEntry {
 const STARTER_TIMELINE: TimelineEntry[] = [
   {
     id: "t1",
-    dateLabel: "Add date here",
-    title: "The day our story began",
-    story: "Click Edit to add the real date and memory of how we first met or talked.",
+    dateLabel: "First Meeting",
+    title: "Our First Meeting ❤️",
+    story: "The very first day I saw you, I fell for you at first sight. You looked so beautiful to me, and that moment became a memory I'll cherish forever. No matter how many days pass, I'll never forget the day I first saw you.",
   },
   {
     id: "t2",
-    dateLabel: "Add date here",
-    title: "A moment I'll never forget",
-    story: "Customize this card with a favourite day, trip, or late-night conversation we share.",
+    dateLabel: "Our Moments Together",
+    title: "Every Moment With You ✨",
+    story: "Every single day I spend with you is special to me. The time we spend together, our little conversations, and all those beautiful moments will always stay close to my heart. Those are memories I never want to forget.",
   },
   {
     id: "t3",
-    dateLabel: "Your Birthday",
-    title: "Today, celebrating you under the stars",
-    story: "Another chapter brighter, kinder, and more magical ahead for you, Akilesh.",
+    dateLabel: "Birthday Wishes",
+    title: "Always Shine Like a Star 🌟",
+    story: "On your special day, I wish you endless happiness and love. No matter what life brings, I always want you to shine like a star. Keep smiling, keep shining, and never stop being the beautiful person you are. You deserve all the happiness in this universe, Akilesh. ❤️",
   },
 ];
 
@@ -114,7 +114,7 @@ export function StoryTimelineSection() {
             Our Story, Written in the Stars.
           </h2>
           <p className="mt-3 max-w-xl text-sm text-[#CBC5DC] sm:text-base">
-            Every card is editable — fill in your real dates, moments, and memories anytime.
+            The moments I hold closest to my heart.
           </p>
         </div>
 
@@ -240,3 +240,4 @@ export function StoryTimelineSection() {
     </section>
   );
 }
+
