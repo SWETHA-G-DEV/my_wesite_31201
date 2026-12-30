@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Gift, Heart, ImagePlus, Trash2, X } from "lucide-react";
 
-const STORAGE_KEY = "akilesh_birthday_photobook_v2";
+const STORAGE_KEY = "akilesh_birthday_photobook_v3";
 
 export interface MemoryPhoto {
   id: string;
@@ -9,6 +9,14 @@ export interface MemoryPhoto {
   caption: string;
   dateLabel: string;
 }
+
+const DEFAULT_PHOTOS: MemoryPhoto[] = [
+  { id: "default-1", dataUrl: "/WhatsApp%20Image%202026-12-30%20at%2011.15.25%20PM%20%281%29.jpeg", caption: "Our sweet memory ❤️", dateLabel: "" },
+  { id: "default-2", dataUrl: "/WhatsApp%20Image%202026-12-30%20at%2011.15.25%20PM%20%282%29.jpeg", caption: "Our sweet memory ❤️", dateLabel: "" },
+  { id: "default-3", dataUrl: "/WhatsApp%20Image%202026-12-30%20at%2011.15.25%20PM.jpeg", caption: "Our sweet memory ❤️", dateLabel: "" },
+  { id: "default-4", dataUrl: "/WhatsApp%20Image%202026-12-30%20at%2011.15.26%20PM%20%281%29.jpeg", caption: "Our sweet memory ❤️", dateLabel: "" },
+  { id: "default-5", dataUrl: "/WhatsApp%20Image%202026-12-30%20at%2011.15.26%20PM.jpeg", caption: "Our sweet memory ❤️", dateLabel: "" },
+];
 
 function compressImageToDataUrl(file: File, maxDimension = 1080): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -44,7 +52,7 @@ export function MemoriesGallerySection({
   onFinalSurpriseClick,
 }: MemoriesGallerySectionProps) {
   const [photos, setPhotos] = useState<MemoryPhoto[]>(() => {
-    if (typeof window === "undefined") return [];
+    if (typeof window === "undefined") return DEFAULT_PHOTOS;
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -54,7 +62,7 @@ export function MemoriesGallerySection({
     } catch {
       // ignore storage errors
     }
-    return [];
+    return DEFAULT_PHOTOS;
   });
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -393,3 +401,4 @@ export function MemoriesGallerySection({
     </section>
   );
 }
+
