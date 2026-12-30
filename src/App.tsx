@@ -30,6 +30,15 @@ function base64ToBlobUrl(base64: string, mimeType: string): string {
   return URL.createObjectURL(blob);
 }
 
+const MY_SONG: TrackItem = {
+  id: "my-song",
+  title: "Our Song",
+  artist: "For Akilesh",
+  subtitle: "Your personal romantic soundtrack",
+  kind: "upload",
+  objectUrl: "/song.mp3",
+};
+
 export default function App() {
   // Welcome reveal state
   const [surpriseOpened, setSurpriseOpened] = useState(false);
@@ -48,8 +57,8 @@ export default function App() {
   const [celebrationBurst, setCelebrationBurst] = useState(0);
 
   // Music Player state
-  const [tracks, setTracks] = useState<TrackItem[]>(BUILTIN_TRACKS);
-  const [activeTrackId, setActiveTrackId] = useState<string>("romantic-lullaby");
+  const [tracks, setTracks] = useState<TrackItem[]>([MY_SONG, ...BUILTIN_TRACKS]);
+  const [activeTrackId, setActiveTrackId] = useState<string>("my-song");
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(0.68);
@@ -581,3 +590,4 @@ export default function App() {
     </div>
   );
 }
+
